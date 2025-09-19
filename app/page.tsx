@@ -2,14 +2,19 @@
 
 import type React from "react"
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { useToast } from "@/hooks/use-toast"
 import { Toaster } from "@/components/ui/toaster"
 import { AuthCard } from "@/components/auth/auth-card"
+import { supabase } from "@/lib/supabaseClient"
 
 export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [email, setEmail] = useState("")
+  const [suiAddress, setSuiAddress] = useState("")
+  const [xHandle, setXHandle] = useState("")
   const { toast } = useToast()
+  const router = useRouter()
 
   const validateEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -29,14 +34,23 @@ export default function AuthPage() {
 
     setIsLoading(true)
 
-    // Simulate registration
-    setTimeout(() => {
-      setIsLoading(false)
+    const { data, error } = await supabase
+      .from('participants')
+      .insert([
+        { email: email, sui_address: suiAddress, x_handle: xHandle },
+      ])
+
+    setIsLoading(false)
+
+    if (error) {
       toast({
-        title: "Sui Latam te da las Gracias",
-        description: "ya estas participando!!",
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
       })
-    }, 1500)
+    } else {
+      router.push('/finalizado')
+    }
   }
 
   return (
@@ -53,6 +67,10 @@ export default function AuthPage() {
         isLoading={isLoading}
         email={email}
         setEmail={setEmail}
+        suiAddress={suiAddress}
+        setSuiAddress={setSuiAddress}
+        xHandle={xHandle}
+        setXHandle={setXHandle}
         onSignUp={handleSignUp}
       />
       <Toaster />

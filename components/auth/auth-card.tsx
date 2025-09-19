@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { X, Mail, Wallet, AtSign } from "lucide-react"
@@ -10,6 +9,10 @@ interface AuthCardProps {
   isLoading: boolean
   email: string
   setEmail: (email: string) => void
+  suiAddress: string
+  setSuiAddress: (suiAddress: string) => void
+  xHandle: string
+  setXHandle: (xHandle: string) => void
   onSignUp: (e: React.FormEvent) => void
 }
 
@@ -17,11 +20,12 @@ export function AuthCard({
   isLoading,
   email,
   setEmail,
+  suiAddress,
+  setSuiAddress,
+  xHandle,
+  setXHandle,
   onSignUp,
 }: AuthCardProps) {
-  const [suiAddress, setSuiAddress] = useState("")
-  const [xHandle, setXHandle] = useState("")
-
   const handleXRedirect = () => {
     window.open("https://x.com/SuiLatamOK", "_blank")
   }
@@ -29,8 +33,6 @@ export function AuthCard({
   const handleSlushRedirect = () => {
     window.open("https://my.slush.app/Welcome", "_blank")
   }
-
-  
 
   return (
     <div className="w-full max-w-md mx-auto">
